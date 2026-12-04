@@ -43,11 +43,11 @@ export PROFILE_V2=default PROFILE_V1=default            # v2 and v1 profile name
 make examplesv1-$PROFILE_V1                              # every v1 example with AMBER_LICENSE_ID=$PROFILE_V1
 ```
 
-`examples/v2/noisy_autotune.py` also needs `pandas`, `matplotlib` and Tk, which `requirements.txt` does not install, so run the v2 examples one at a time rather than with `make examplesv2-$PROFILE_V2`.
+`examples/v2/noisy_autotune.py` does not run as-is: it needs `pandas`, `matplotlib` and Tk, which `requirements.txt` does not install, and calls `AmberV2Client.from_environment()`, which the SDK no longer has. Run the other v2 examples one at a time rather than with `make examplesv2-$PROFILE_V2`.
 
 ## Test
 
-The tests call a live Amber server and create and delete models labelled `python:v2:tests-*` (deleting any existing model with that label), so use a dedicated test account. Run them in a shell where no `AMBER_*` variable other than `AMBER_TEST_LICENSE_FILE` is set, since those override the test profile:
+The tests call a live Amber server and create and delete models labelled `python:v2:tests-*` (the model tests also delete any existing model labelled `python:v2:tests-models`), so use a dedicated test account. Run them in a shell where no `AMBER_*` variable other than `AMBER_TEST_LICENSE_FILE` is set, since those override the test profile:
 
 ```
 export AMBER_TEST_LICENSE_FILE=/path/to/.Amber.license
