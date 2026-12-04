@@ -45,6 +45,8 @@ make examplesv1-$PROFILE_V1                              # every v1 example with
 
 `examples/v2/noisy_autotune.py` does not run as-is: it needs `pandas`, `matplotlib` and Tk, which `requirements.txt` does not install, and calls `AmberV2Client.from_environment()`, which the SDK no longer has. Run the other v2 examples one at a time rather than with `make examplesv2-$PROFILE_V2`.
 
+The v1 `pretrain-example.py`, `stream-example.py` and `stream-advanced.py` examples create sensors and do not delete them; delete them afterwards with `delete_sensor` or run the examples against a test account.
+
 ## Test
 
 The tests call a live Amber server and create and delete models labelled `python:v2:tests-*` (the model tests also delete any existing model labelled `python:v2:tests-models`), so use a dedicated test account. Run them in a shell where no `AMBER_*` variable other than `AMBER_TEST_LICENSE_FILE` is set, since those override the test profile:
