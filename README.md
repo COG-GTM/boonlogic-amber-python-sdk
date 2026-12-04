@@ -34,7 +34,7 @@ python3 -m build               # writes the sdist and wheel to dist/
 
 ## Run
 
-Put your credentials in `~/.Amber.license` (see [v2 credentials setup](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v2/README.md#credentials-setup) or [v1](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v1/README.md#credentials-setup)), or set `AMBER_LICENSE_FILE` to the absolute path of another license file. Select a profile other than `default` with `AMBER_PROFILE_NAME` (v2) or `AMBER_LICENSE_ID` (v1). Then run an example:
+Put your credentials in `~/.Amber.license` (see [v2 credentials setup](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v2/README.md#credentials-setup) or [v1](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v1/README.md#credentials-setup)), or set `AMBER_LICENSE_FILE` to the absolute path of another license file. Select a profile other than `default` with `AMBER_PROFILE_NAME` (v2) or `AMBER_LICENSE_ID` (v1). Unset any other `AMBER_*` variables first (such as `AMBER_USERNAME`, `AMBER_PASSWORD`, `AMBER_SERVER` or `AMBER_OAUTH_SERVER`): they override the selected profile, so the examples would run against that account. Then run an example:
 
 ```
 export PROFILE_V2=default PROFILE_V1=default            # v2 and v1 profile names in your license file
