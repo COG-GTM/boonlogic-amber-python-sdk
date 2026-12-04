@@ -34,26 +34,26 @@ python3 -m build               # writes the sdist and wheel to dist/
 
 ## Run
 
-Put your credentials in `~/.Amber.license` (see [v2 credentials setup](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v2/README.md#credentials-setup) or [v1](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v1/README.md#credentials-setup)), or point `AMBER_LICENSE_FILE` at another license file. Select a profile other than `default` with `AMBER_PROFILE_NAME` (v2) or `AMBER_LICENSE_ID` (v1). Then run an example:
+Put your credentials in `~/.Amber.license` (see [v2 credentials setup](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v2/README.md#credentials-setup) or [v1](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v1/README.md#credentials-setup)), or set `AMBER_LICENSE_FILE` to the absolute path of another license file. Select a profile other than `default` with `AMBER_PROFILE_NAME` (v2) or `AMBER_LICENSE_ID` (v1). Then run an example:
 
 ```
-export PROFILE=default                                   # profile name in your license file
-(cd examples/v2 && AMBER_PROFILE_NAME=$PROFILE python connect-example.py)
-(cd examples/v2 && AMBER_PROFILE_NAME=$PROFILE python full-example.py)
-make examplesv1-$PROFILE                                 # every v1 example with AMBER_LICENSE_ID=$PROFILE
+export PROFILE_V2=default PROFILE_V1=default            # v2 and v1 profile names in your license file
+(cd examples/v2 && AMBER_PROFILE_NAME=$PROFILE_V2 python connect-example.py)
+(cd examples/v2 && AMBER_PROFILE_NAME=$PROFILE_V2 python full-example.py)
+make examplesv1-$PROFILE_V1                              # every v1 example with AMBER_LICENSE_ID=$PROFILE_V1
 ```
 
-`examples/v2/noisy_autotune.py` also needs `pandas`, `matplotlib` and Tk, which `requirements.txt` does not install, so run the v2 examples one at a time rather than with `make examplesv2-$PROFILE`.
+`examples/v2/noisy_autotune.py` also needs `pandas`, `matplotlib` and Tk, which `requirements.txt` does not install, so run the v2 examples one at a time rather than with `make examplesv2-$PROFILE_V2`.
 
 ## Test
 
-The tests call a live Amber server, so they need a license profile. Run them in a shell without `AMBER_LICENSE_FILE`, `AMBER_PROFILE_NAME`, `AMBER_LICENSE_ID`, `AMBER_LICENSE_KEY`, `AMBER_SECRET_KEY` or `AMBER_SERVER` set, since those override the test profile:
+The tests call a live Amber server and create and delete models labelled `python:v2:tests-*` (deleting any existing model with that label), so use a dedicated test account. Run them in a shell where no `AMBER_*` variable other than `AMBER_TEST_LICENSE_FILE` is set, since those override the test profile:
 
 ```
 export AMBER_TEST_LICENSE_FILE=/path/to/.Amber.license
-export PROFILE=default                                   # profile name in that file
-make testv2-$PROFILE                                     # v2 tests, coverage report in test/htmlcov
-make testv1-$PROFILE                                     # v1 tests
+export PROFILE_V2=default PROFILE_V1=default            # v2 and v1 profile names in that file
+make testv2-$PROFILE_V2                                  # v2 tests, coverage report in test/htmlcov
+make testv1-$PROFILE_V1                                  # v1 tests
 ```
 
 The v2 tests need `AMBER_TEST_LICENSE_FILE`. Without it, the v1 tests read the profile from the AWS Secrets Manager secret `amber-test-users`, which needs AWS credentials with access to it.
