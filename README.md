@@ -37,9 +37,9 @@ python3 -m build               # writes the sdist and wheel to dist/
 Put your credentials in `~/.Amber.license` (see [v2 credentials setup](boonamber/v2/README.md#credentials-setup) or [v1](boonamber/v1/README.md#credentials-setup)), or set `AMBER_LICENSE_FILE` and `AMBER_PROFILE_NAME` (v2 also reads `AMBER_LICENSE_KEY`, `AMBER_SECRET_KEY` and `AMBER_SERVER`). Then run an example:
 
 ```
-cd examples/v2 && python connect-example.py
-make examplesv2-<profile>      # runs every v2 example with AMBER_V2_LICENSE_ID=<profile>
-make examplesv1-<profile>      # runs every v1 example with AMBER_LICENSE_ID=<profile>
+(cd examples/v2 && python connect-example.py)            # one v2 example
+AMBER_PROFILE_NAME=<profile> make examplesv2-<profile>   # every v2 example (v2 reads the profile from AMBER_PROFILE_NAME)
+make examplesv1-<profile>                                # every v1 example with AMBER_LICENSE_ID=<profile>
 ```
 
 ## Test
@@ -52,4 +52,4 @@ make testv2-<profile>          # v2 tests, coverage report in test/htmlcov
 make testv1-<profile>          # v1 tests
 ```
 
-Without `AMBER_TEST_LICENSE_FILE` the tests read the profile from the AWS Secrets Manager secret `amber-test-users` (`make list-test-env` lists them), which needs AWS credentials with access to it.
+The v2 tests need `AMBER_TEST_LICENSE_FILE`. Without it, the v1 tests read the profile from the AWS Secrets Manager secret `amber-test-users`, which needs AWS credentials with access to it.
