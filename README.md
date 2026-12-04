@@ -54,8 +54,8 @@ The tests call a live Amber server and create and delete models labelled `python
 ```
 export AMBER_TEST_LICENSE_FILE=/path/to/.Amber.license
 export PROFILE_V2=default PROFILE_V1=default            # v2 and v1 profile names in that file
-make testv2-$PROFILE_V2                                  # v2 tests, coverage report in test/htmlcov
-make testv1-$PROFILE_V1                                  # v1 tests
+make testv1-$PROFILE_V1                                  # v1 tests, coverage report in test/htmlcov
+make testv2-$PROFILE_V2                                  # v2 tests, replaces test/htmlcov with the v2 report
 ```
 
 The v2 tests need `AMBER_TEST_LICENSE_FILE`. Without it, the v1 tests read the profile from the AWS Secrets Manager secret `amber-test-users`, which needs AWS credentials with access to it.
