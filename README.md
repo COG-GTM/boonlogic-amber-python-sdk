@@ -47,7 +47,7 @@ make examplesv1-$PROFILE_V1                              # every v1 example with
 
 ## Test
 
-The tests call a live Amber server and create and delete models labelled `python:v2:tests-*` (the model tests also delete any existing model labelled `python:v2:tests-models`), so use a dedicated test account. Run them in a shell where no `AMBER_*` variable other than `AMBER_TEST_LICENSE_FILE` is set, since those override the test profile:
+The tests call a live Amber server and create and delete models labelled `python:v2:tests-*` (the model tests also delete any existing model labelled `python:v2:tests-models`), and the v1 tests create a sensor that a failed run leaves behind, so use a dedicated test account. Run them in a shell where no `AMBER_*` variable other than `AMBER_TEST_LICENSE_FILE` is set, since those override the test profile:
 
 ```
 export AMBER_TEST_LICENSE_FILE=/path/to/.Amber.license
