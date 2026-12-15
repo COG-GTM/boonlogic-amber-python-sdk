@@ -17,7 +17,7 @@ def create_amber_client():
 
     # purge AMBER environment variables
     for key in Test_01_AmberInstance.saved_env.keys():
-        if key in os.environ:
+        if key in os.environ and key != 'AMBER_SSL_VERIFY':
             del os.environ[key]
 
     if amber_license_file is not None:
