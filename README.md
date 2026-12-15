@@ -52,6 +52,7 @@ The tests call a live Amber server and create and delete models and sensors, so 
 
 ```
 export AMBER_TEST_LICENSE_FILE=/path/to/.Amber.license
+export V1_PROFILE=my-v1-profile V2_PROFILE=my-v2-profile   # profile names in that file
 make testv1-$V1_PROFILE        # v1 tests; the profile needs v1 username/password; coverage report in test/htmlcov
 make testv2-$V2_PROFILE        # v2 tests; the profile needs a v2 license/secret; replaces test/htmlcov with the v2 report
 ```
