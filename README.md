@@ -38,9 +38,9 @@ Put your credentials in `~/.Amber.license` (see the [v2](boonamber/v2/README.md)
 The examples create models (v2) or sensors (v1) and some leave them behind, so use a test account:
 
 ```
-(cd examples/v2 && AMBER_PROFILE_NAME=default python connect-example.py)
-(cd examples/v2 && AMBER_PROFILE_NAME=default python full-example.py)
-make examplesv1-default        # every v1 example with AMBER_LICENSE_ID=default
+(cd examples/v2 && AMBER_PROFILE_NAME=<v2-profile> python connect-example.py)
+(cd examples/v2 && AMBER_PROFILE_NAME=<v2-profile> python full-example.py)
+make examplesv1-<v1-profile>   # every v1 example with AMBER_LICENSE_ID=<v1-profile>
 ```
 
 `examples/v2/noisy_autotune.py` does not run as-is: it needs `pandas` and `matplotlib`, which `requirements.txt` does not install, and calls `AmberV2Client.from_environment()`, which the SDK no longer has. Run the v2 examples one at a time rather than with `make examplesv2-<profile>`.
@@ -51,8 +51,10 @@ The tests call a live Amber server and create and delete models and sensors, so 
 
 ```
 export AMBER_TEST_LICENSE_FILE=/path/to/.Amber.license
-make testv1-default            # v1 tests with profile "default"; coverage report in test/htmlcov
-make testv2-default            # v2 tests; replaces test/htmlcov with the v2 report
+make testv1-<v1-profile>       # v1 tests; the profile needs v1 username/password; coverage report in test/htmlcov
+make testv2-<v2-profile>       # v2 tests; the profile needs a v2 license/secret; replaces test/htmlcov with the v2 report
 ```
+
+v1 and v2 profiles hold different credentials and servers, so give each suite its own profile name in the license file. Some v2 tests also load `~/.Amber.license` with profile `default`; if that file exists, it needs a `default` profile, or move it aside while testing.
 
 Without `AMBER_TEST_LICENSE_FILE`, the v1 tests read the profile from the AWS Secrets Manager secret `amber-test-users`, which needs AWS credentials with access to it.
