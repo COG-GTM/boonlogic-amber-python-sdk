@@ -33,7 +33,7 @@ python3 -m build               # writes the sdist and wheel to dist/
 
 ## Usage
 
-Put your credentials in `~/.Amber.license` (see the [v2](boonamber/v2/README.md) and [v1](boonamber/v1/README.md) credentials setup), or set `AMBER_LICENSE_FILE` to the absolute path of another license file. Pick a profile other than `default` with `AMBER_PROFILE_NAME` (v2) or `AMBER_LICENSE_ID` (v1). Other `AMBER_*` variables (`AMBER_USERNAME`, `AMBER_PASSWORD`, `AMBER_SERVER`, ...) override the profile, so unset them first.
+Put your credentials in `~/.Amber.license` (see the [v2](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v2/README.md) and [v1](https://github.com/boonlogic/amber-python-sdk/blob/master/boonamber/v1/README.md) credentials setup), or set `AMBER_LICENSE_FILE` to the absolute path of another license file. Pick a profile other than `default` with `AMBER_PROFILE_NAME` (v2) or `AMBER_LICENSE_ID` (v1). Other `AMBER_*` variables (`AMBER_USERNAME`, `AMBER_PASSWORD`, `AMBER_SERVER`, ...) override the profile, so unset them first.
 
 The examples create models (v2) or sensors (v1) and some leave them behind, so use a test account:
 
