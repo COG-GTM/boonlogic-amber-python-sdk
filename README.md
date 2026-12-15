@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- Python 3 with `venv` and `pip`, plus GNU `make` and `bash` for the Makefile targets.
+- Python 3.10 or newer with `venv` and `pip`, plus GNU `make` and `bash` for the Makefile targets.
 - A Boon Amber account to run the examples or the tests against an Amber server: a license key and secret for v2, a username and password for v1.
 
 ## Install
