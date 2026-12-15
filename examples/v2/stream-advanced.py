@@ -69,9 +69,9 @@ class AmberStream:
         neg_ids = [num for num in getattr(analytics, 'id') if num < 0]
         if len(neg_ids) > 0:
             print("Root Cause:")
-            rc = self.amber.get_root_cause(self.model_id, id_list=neg_ids)
-            root_cause_pretty = ['\t' + str(id) + ': ' + ','.join("{:.6f}".format(a) for a in root) for (root, id) in
-                                 zip(rc, neg_ids)]
+            rc = self.amber.get_root_cause(self.model_id, clusters=neg_ids)
+            root_cause_pretty = ['\t' + str(id) + ': ' + ','.join("{:.6f}".format(f.value) for f in root) for (root, id) in
+                                 zip(rc.root_cause_list, neg_ids)]
             for root in root_cause_pretty:
                 print(root)
         self.data = []
